@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "White T-Shirt",
+    "price": 1999,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",
+    "description": "A comfortable white T-shirt for everyday wear. It can be paired with jeans and sneakers."
+  },
+  {
+    "id": 2,
+    "name": "Blue Jeans",
+    "price": 3499,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800",
+    "description": "Classic blue jeans with a comfortable fit for daily use."
+  },
+  {
+    "id": 3,
+    "name": "Casual Jacket",
+    "price": 5499,
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800",
+    "description": "A stylish jacket for cool evenings."
+  },
+  {
+    "id": 4,
+    "name": "Casual Outfit",
+    "price": 2799,
+    "image": "https://images.unsplash.com/photo-1544441893-675973e31985?w=800",
+    "description": "A relaxed outfit for a simple everyday look."
+  },
+  {
+    "id": 5,
+    "name": "Fashion Wear",
+    "price": 4299,
+    "image": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800",
+    "description": "A trendy piece for outings with friends."
+  },
+  {
+    "id": 6,
+    "name": "Sweatshirt",
+    "price": 3199,
+    "image": "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800",
+    "description": "A soft, warm sweatshirt for winter."
+  },
+  {
+    "id": 7,
+    "name": "Sneakers",
+    "price": 4499,
+    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800",
+    "description": "Light sneakers that go with any casual outfit."
+  },
+  {
+    "id": 8,
+    "name": "Wrist Watch",
+    "price": 2999,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+    "description": "A clean, simple watch for daily wear."
+  }
+]
