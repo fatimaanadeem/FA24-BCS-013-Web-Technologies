@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill 1 – Quantity Stepper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.stepper{display:flex;align-items:center;justify-content:center;gap:1rem}
+.stepper button{width:3rem;height:3rem;font-size:1.5rem;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.stepper button:hover:not(:disabled){background:#eef2fb;border-color:var(--accent)}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+#qty{min-width:3rem;text-align:center;font-size:2rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quantity stepper</h1>
+  <p class="hint">Use + and − to change the quantity. It can't go below 1.</p>
+  <div class="stepper">
+    <button id="minus" type="button" aria-label="Decrease quantity">−</button>
+    <span id="qty" aria-live="polite">1</span>
+    <button id="plus" type="button" aria-label="Increase quantity">+</button>
+  </div>
+  <nav><a href="search.html">Drill 2</a><a href="email-validation.html">Drill 3</a></nav>
+</main>
+<script>
+  const qtyEl = document.getElementById("qty");
+  const minusBtn = document.getElementById("minus");
+  const plusBtn = document.getElementById("plus");
+  let quantity = 1;
+
+  function render() {
+    qtyEl.textContent = quantity;
+    minusBtn.disabled = quantity <= 1;
+  }
+
+  plusBtn.addEventListener("click", () => { quantity++; render(); });
+  minusBtn.addEventListener("click", () => {
+    if (quantity > 1) { quantity--; render(); }
+  });
+
+  render();
+</script>
+</body>
+</html>
