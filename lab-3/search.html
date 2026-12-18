@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill 2 – Live Search</title>
+<link rel="stylesheet" href="style.css">
+<style>
+input[type=search]{width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+ul{list-style:none;margin:1rem 0 0;padding:0}
+li{padding:.6rem .25rem;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+mark{background:#fff2a8;padding:0}
+#empty{color:var(--muted);margin-top:1rem;display:none}
+#count{color:var(--muted);font-size:.85rem;margin-top:.6rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Live product search</h1>
+  <p class="hint">Type to filter the list. No page reload.</p>
+  <input id="search" type="search" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+  <div id="count" aria-live="polite"></div>
+  <ul id="list"></ul>
+  <p id="empty">No products match your search.</p>
+  <nav><a href="stepper.html">Drill 1</a><a href="email-validation.html">Drill 3</a></nav>
+</main>
+<script>
+  const products = [
+    "Wireless Mouse", "Mechanical Keyboard", "USB-C Hub", "Laptop Stand",
+    "Noise-Cancelling Headphones", "Webcam HD", "Bluetooth Speaker",
+    "Portable SSD", "Monitor Light Bar", "Smart Watch"
+  ];
+
+  const input = document.getElementById("search");
+  const list = document.getElementById("list");
+  const empty = document.getElementById("empty");
+  const count = document.getElementById("count");
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    const matches = products.filter(p => p.toLowerCase().includes(q));
+
+    list.innerHTML = matches.map(name => {
+      const safe = escapeHtml(name);
+      if (!q) return `<li>${safe}</li>`;
+      const i = name.toLowerCase().indexOf(q);
+      return `<li>${escapeHtml(name.slice(0, i))}<mark>${escapeHtml(name.slice(i, i + q.length))}</mark>${escapeHtml(name.slice(i + q.length))}</li>`;
+    }).join("");
+
+    empty.style.display = matches.length ? "none" : "block";
+    count.textContent = `${matches.length} of ${products.length} products`;
+  }
+
+  input.addEventListener("input", () => render(input.value));
+  render("");
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill 3 – Email Validation</title>
+<link rel="stylesheet" href="style.css">
+<style>
+label{display:block;font-weight:600;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.7rem .85rem;border:2px solid var(--line);border-radius:8px;font-size:1rem}
+input.valid{border-color:var(--ok)}
+input.invalid{border-color:var(--bad)}
+#msg{min-height:1.5rem;margin-top:.6rem;font-size:.92rem}
+#msg.ok{color:var(--ok)}
+#msg.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Email validation</h1>
+  <p class="hint">Validation updates as you type.</p>
+  <label for="email">Email address</label>
+  <input id="email" type="text" inputmode="email" placeholder="name@example.com" autocomplete="off" aria-describedby="msg">
+  <div id="msg" aria-live="polite"></div>
+  <nav><a href="stepper.html">Drill 1</a><a href="search.html">Drill 2</a></nav>
+</main>
+<script>
+  const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+  const input = document.getElementById("email");
+  const msg = document.getElementById("msg");
+
+  input.addEventListener("input", () => {
+    const value = input.value.trim();
+
+    input.classList.remove("valid", "invalid");
+    msg.className = "";
+
+    if (value === "") {       
+      msg.textContent = "";
+      return;
+    }
+
+    if (emailPattern.test(value)) {
+      input.classList.add("valid");
+      msg.classList.add("ok");
+      msg.textContent = "✓ Valid email address";
+    } else {
+      input.classList.add("invalid");
+      msg.classList.add("bad");
+      msg.textContent = "✗ Enter a valid email, e.g. name@example.com";
+    }
+  });
+</script>
+</body>
+</html>
