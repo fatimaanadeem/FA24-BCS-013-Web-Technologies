@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ccc; }
+    ul { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>Our products</h1>
+  <p id="status">Loading products...</p>
+  <ul id="product-list"></ul>
+
+  <script>
+    const list = document.getElementById('product-list');
+    const statusText = document.getElementById('status');
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('/api/products');
+
+        // fetch does not throw on 404 or 500, so check it ourselves
+        if (!response.ok) {
+          throw new Error('Status ' + response.status);
+        }
+
+        const products = await response.json();
+
+        products.forEach(product => {
+          const item = document.createElement('li');
+
+          const name = document.createElement('span');
+          name.textContent = `${product.name} (${product.category})`;
+
+          const price = document.createElement('strong');
+          price.textContent = `Rs. ${product.price}`;
+
+          item.append(name, price);
+          list.appendChild(item);
+        });
+
+        statusText.textContent = '';
+      } catch (error) {
+        statusText.textContent = 'Could not load products: ' + error.message;
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
