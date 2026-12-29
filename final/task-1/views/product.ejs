@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+  <div class="container my-5">
+    <div class="row align-items-center">
+
+      <div class="col-12 col-md-6 mb-4">
+        <img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"
+          class="img-fluid" alt="White T-Shirt">
+      </div>
+
+      <div class="col-12 col-md-6">
+        <h1>White T-Shirt</h1>
+        <h4>Rs. 1,999</h4>
+
+        <p>
+          A comfortable white T-shirt for everyday wear.
+          It can be paired with jeans and sneakers.
+        </p>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1" max="10"
+               class="form-control mb-3" style="width: 100px;">
+
+        <button type="button" class="btn btn-dark">Add to Cart</button>
+      </div>
+
+    </div>
+  </div>
+
+<%- include('partials/footer') %>
