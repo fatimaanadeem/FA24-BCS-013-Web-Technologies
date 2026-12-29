@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+  <div class="container my-5">
+    <h2 class="text-center mb-4">YOUR CART</h2>
+
+    <% if (items.length === 0) { %>
+      <div class="text-center">
+        <p>Your cart is empty</p>
+        <a href="/" class="btn btn-dark">Back to shop</a>
+      </div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Line total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td><img src="<%= item.product.image %>" alt="<%= item.product.name %>" width="70"></td>
+                <td><%= item.product.name %></td>
+                <td>Rs. <%= item.product.price.toFixed(2) %></td>
+                <td><%= item.qty %></td>
+                <td>Rs. <%= item.lineTotal.toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-end">
+        <p>Subtotal: Rs. <%= subtotal.toFixed(2) %></p>
+        <p>Shipping: <%= shipping === 0 ? 'Free' : 'Rs. ' + shipping.toFixed(2) %></p>
+        <h4>Grand total: Rs. <%= total.toFixed(2) %></h4>
+        <% if (remaining > 0) { %>
+          <p>Add Rs. <%= remaining.toFixed(2) %> more for free shipping</p>
+        <% } %>
+        <a href="/" class="btn btn-dark">Continue shopping</a>
+      </div>
+    <% } %>
+  </div>
+
+<%- include('partials/footer') %>
